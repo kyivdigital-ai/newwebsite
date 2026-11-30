@@ -334,8 +334,9 @@ function home() {
         '</div>',
       '</div>',
       '<div class="contact-story">',
-        '<p>Hi, I’m Stanislav Ryabchik, a&nbsp;graphic designer and art director living in&nbsp;Berlin. I&nbsp;make identities, publications, websites, digital experiences and things that move.</p>',
-        '<p>My most personal and inspiring project right now is my&nbsp;book, The Little Book That Will Never See the World. I&nbsp;spent three years writing it and built the whole project from scratch — from the editorial design and visual identity to the website and production.</p>',
+        '<p>Hi, I’m Stanislav, a graphic designer and art director from Ukraine, living in Berlin. I make identities, publications, websites and digital experiences.</p>',
+        '<p>I spent three years writing The Little Book That Will Never See the World, my diary book, then designed, published and produced the whole thing myself, from the editorial design to the website.</p>',
+        '<p>I also run Sad Gay, a small cultural platform about emotions and queer experience, and art-direct PDF Magazine.</p>',
       '</div>',
     '</section>'
   ].join('');
@@ -473,7 +474,7 @@ function medvoiceCase(p) {
     {n:'02',title:'Five destinations. One distinctive character.',copy:'Home, events, Oleks AI, podcasts and more share a single bottom navigation. Select Oleks to activate the rotating gradient ring and soft glow; selecting another tab returns the character to its idle state.',file:'medvoice-nav.html',type:'navigation',label:'Interactive five-tab navigation'},
     {n:'03',title:'Exploring motion on mobile',copy:'Three approaches to example questions — automatic rotation, swipe and expansion — explore how prompts can be discovered on a small screen. Switch between the variants to compare the interactions.',file:'medvoice-motion.html',type:'mobile',label:'Mobile prompt animation concepts'}
   ];
-  return '<section class="medvoice-case" aria-label="Medvoice selected design prototypes"><iframe class="medvoice-frame medvoice-frame--brand-motion" src="medvoice-brand-motion.html" title="Medvoice motion studies" sandbox="allow-scripts"></iframe>'+items.map(x=>'<section class="medvoice-study"><div class="medvoice-study-head"><div><h2>'+e(x.title)+'</h2><p>'+e(x.copy)+'</p></div></div><iframe class="medvoice-frame medvoice-frame--'+x.type+'" src="'+x.file+'" title="'+e(x.label)+'" loading="lazy" sandbox="allow-scripts"></iframe></section>').join('')+'<section class="medvoice-product-pair" aria-label="Medvoice mobile product interfaces"><section class="medvoice-product"><h2>Podcast player</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-podcast-en.html" title="Interactive podcast player" loading="lazy" sandbox="allow-scripts"></iframe></section><section class="medvoice-product"><h2>Live masterclass</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-masterclass-en.html" title="Interactive live masterclass" loading="lazy" sandbox="allow-scripts"></iframe></section></section></section>';
+  return '<section class="medvoice-case" aria-label="Medvoice selected design prototypes"><iframe class="medvoice-frame medvoice-frame--brand-motion" src="medvoice-brand-motion.html" title="Medvoice motion studies" sandbox="allow-scripts"></iframe><iframe class="medvoice-frame medvoice-frame--type-motion" src="medvoice-typography-motion.html" title="Medvoice typography motion" loading="lazy" sandbox="allow-scripts"></iframe>'+items.map(x=>'<section class="medvoice-study"><div class="medvoice-study-head"><div><h2>'+e(x.title)+'</h2><p>'+e(x.copy)+'</p></div></div><iframe class="medvoice-frame medvoice-frame--'+x.type+'" src="'+x.file+'" title="'+e(x.label)+'" loading="lazy" sandbox="allow-scripts"></iframe></section>').join('')+'<section class="medvoice-product-pair" aria-label="Medvoice mobile product interfaces"><section class="medvoice-product"><h2>Podcast player</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-podcast-en.html" title="Interactive podcast player" loading="lazy" sandbox="allow-scripts"></iframe></section><section class="medvoice-product"><h2>Live masterclass</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-masterclass-en.html" title="Interactive live masterclass" loading="lazy" sandbox="allow-scripts"></iframe></section></section></section>';
 }
 
 let stopMedvoiceMatrix = null;
@@ -550,6 +551,7 @@ function project(p) {
           '</div>'
         ].join('') : '',
       '</div>',
+      p.id === '05' ? '<iframe class="urban-chrome-motion" src="urban-chrome-motion.html" title="Urban chrome motion study" loading="lazy" sandbox="allow-scripts"></iframe>' : '',
       '<div class="case-gallery">',gallery(p),haticeMobileGallery(p),'</div>',
       medvoiceCase(p),
       p.credits && p.credits.length ? [
