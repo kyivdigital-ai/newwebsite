@@ -468,6 +468,7 @@ function haticeMobileGallery(p) {
 function medvoiceCase(p) {
   if (p.id !== '07') return '';
   const items = [
+    {n:'00',title:'Authentication',copy:'An interactive study of the sign-in and registration flow, from phone verification to password recovery.',file:'medvoice-login.html',type:'login',label:'Medvoice authentication prototype'},
     {n:'01',title:'A new entry point for clinical thinking',copy:'The Oleks start screen brings the prompt composer, example questions and navigation into one interface. A typewriter interaction introduces example prompts without interrupting the main task.',file:'medvoice-start.html',type:'desktop',label:'Oleks AI — start screen'},
     {n:'02',title:'Five destinations. One distinctive character.',copy:'Home, events, Oleks AI, podcasts and more share a single bottom navigation. Select Oleks to activate the rotating gradient ring and soft glow; selecting another tab returns the character to its idle state.',file:'medvoice-nav.html',type:'navigation',label:'Interactive five-tab navigation'},
     {n:'03',title:'Exploring motion on mobile',copy:'Three approaches to example questions — automatic rotation, swipe and expansion — explore how prompts can be discovered on a small screen. Switch between the variants to compare the interactions.',file:'medvoice-motion.html',type:'mobile',label:'Mobile prompt animation concepts'}
