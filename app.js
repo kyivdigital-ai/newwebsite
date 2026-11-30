@@ -81,12 +81,12 @@ const PROJECTS = [
   },
   {
     id:'06',
-    title:'L./AB c/o Off-White',
+    title:'L./AB с/о Off-White',
     website:'https://www.off---white.com/de-de/lab-universe/',
     category:'Fashion / Post-production',
     role:'Post Production',
     year:'2026',
-    description:'I worked on post-production and retouching for the L./AB c/o Off-White campaign.',
+    description:'I worked on post-production and retouching for the L./AB с/о Off-White campaign.',
     cover:'offwhite2.jpg',
     media:['offwhite2.jpg','offwhite3.jpg','offwhite4.jpg','offwhite5.jpg','offwhite6.jpg','offwhite7.jpg'],
     credits:[
@@ -106,6 +106,7 @@ const PROJECTS = [
     ]
   }
 ];
+PROJECTS.sort((a,b)=>["05","08","06","01","04","07","03","02"].indexOf(a.id)-["05","08","06","01","04","07","03","02"].indexOf(b.id));
 
 // A deliberately mixed photographic / moving-image archive.
 // Edit this list to change the order or include new uploaded files.
@@ -313,14 +314,12 @@ function home() {
         '<div class="contact-column">',
           '<h2 class="contact-pill">Selected clients</h2>',
           '<ul class="contact-client-list">',
-            '<li>Broen Studio</li>',
+            '<li>Acorn</li>',
             '<li>Future Systems</li>',
-            '<li>Gucci</li>',
             '<li>Hatice Schmidt</li>',
-            '<li>L/AB c/o Off-White</li>',
+            '<li>L./AB с/о Off-White</li>',
             '<li>Medvoice</li>',
             '<li>PDF Magazine</li>',
-            '<li>Rombaut</li>',
             '<li>Ukrainian Design Week</li>',
           '</ul>',
         '</div>',
