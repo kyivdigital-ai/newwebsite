@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Medvoice — нижня навігація</title>
+  <title>Medvoice — bottom navigation</title>
   <style>
 :root {
   --bar-bg: #fff;
@@ -66,7 +66,7 @@ body {
   transition: color .2s;
 }
 /* Всі елементи мають ОДНАКОВІ 2 рядки: 24px іконка + 15px назва.
-   Тому «Олекс ШІ» і всі інші назви стоять на одній висоті. */
+   Тому «Oleks AI» і всі інші назви стоять на одній висоті. */
 .tab-in {
   box-sizing: border-box;
   width: 100%;
@@ -184,12 +184,12 @@ body {
 
   <!-- ЄДИНЕ МЕНЮ. Натисни вкладку, щоб перевірити активний стан. -->
   <main class="nav-demo">
-    <nav class="nav" aria-label="Основна навігація">
-<button type="button" class="tab is-active" aria-current="page" aria-label="Головна"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span class="tab-label">Головна</span></span></button>
-<button type="button" class="tab" aria-label="Події"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-cal"></use></svg><span class="tab-label">Події</span></span></button>
-<button type="button" class="tab tab--oleks" aria-label="Олекс ШІ"><span class="oleks-btn"><span class="oleks-face"><img class="oleks-character" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKEAAAChCAYAAACvUd+2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAj1JREFUeAHt3EFNQ0EYRtEZgoqKwAMCaMIOWCIAMQhgiQAUoAERXeOgpApYTJPbl57j4CU3/+Lly8wR+/o8HAeZ/ctujtjNgJgIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQ3PKWzB7wup1jj+gSkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSm/aAlE57RJeQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZDc7Yi9vt2N0sf7zyhd+/efuITkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhOTyPWHtvz3f6t6u3gtugUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREgu3xPa6625hPcFV7mE5ERIToTkREhOhORESE6E5ObX5+E4ILJ/2U2XkJwIyYmQnAjJiZCcCMmJkNwci/xnvG6n/3xjkUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhueQu2yh6xdY494CqXkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQXL4lW3X1e8Q5vvfPu/uxYS7hxs05fsfGiXDjHp52j2PjREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhu83vCVfUe8RLeB6y5hORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6EAH+5VDNBEGmkigAAAABJRU5ErkJggg==" alt="" draggable="false"></span></span><span class="tab-in"><span class="spacer" aria-hidden="true"></span><span class="tab-label">Олекс ШІ</span></span></button>
-<button type="button" class="tab" aria-label="Подкасти"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg><span class="tab-label">Подкасти</span></span></button>
-<button type="button" class="tab" aria-label="Більше"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-more"></use></svg><span class="tab-label">Більше</span></span></button>
+    <nav class="nav" aria-label="Main navigation">
+<button type="button" class="tab is-active" aria-current="page" aria-label="Home"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span class="tab-label">Home</span></span></button>
+<button type="button" class="tab" aria-label="Events"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-cal"></use></svg><span class="tab-label">Events</span></span></button>
+<button type="button" class="tab tab--oleks" aria-label="Oleks AI"><span class="oleks-btn"><span class="oleks-face"><img class="oleks-character" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKEAAAChCAYAAACvUd+2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAj1JREFUeAHt3EFNQ0EYRtEZgoqKwAMCaMIOWCIAMQhgiQAUoAERXeOgpApYTJPbl57j4CU3/+Lly8wR+/o8HAeZ/ctujtjNgJgIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQ3PKWzB7wup1jj+gSkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSm/aAlE57RJeQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZDc7Yi9vt2N0sf7zyhd+/efuITkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhOTyPWHtvz3f6t6u3gtugUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREgu3xPa6625hPcFV7mE5ERIToTkREhOhORESE6E5ObX5+E4ILJ/2U2XkJwIyYmQnAjJiZCcCMmJkNwci/xnvG6n/3xjkUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhueQu2yh6xdY494CqXkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQXL4lW3X1e8Q5vvfPu/uxYS7hxs05fsfGiXDjHp52j2PjREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhu83vCVfUe8RLeB6y5hORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6EAH+5VDNBEGmkigAAAABJRU5ErkJggg==" alt="" draggable="false"></span></span><span class="tab-in"><span class="spacer" aria-hidden="true"></span><span class="tab-label">Oleks AI</span></span></button>
+<button type="button" class="tab" aria-label="Podcasts"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg><span class="tab-label">Podcasts</span></span></button>
+<button type="button" class="tab" aria-label="More"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-more"></use></svg><span class="tab-label">More</span></span></button>
 </nav>
   </main>
 
