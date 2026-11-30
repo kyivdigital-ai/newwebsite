@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="uk">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medvoice — нижня навігація</title>
+  <style>
+:root {
+  --bar-bg: #fff;
+  --icon: #3A3750;
+  --label: #4A4760;
+  --active: #2E1470;
+  --pill: #E7E1FC;
+  --glow: 123, 92, 245;
+  --bar-h: 74px;
+  --bar-pad: 7px;
+  --bar-r: calc(var(--bar-h) / 2);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 16px;
+  background: #F3F3F8;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+}
+.example { width: min(368px, 100%); }
+.caption {
+  margin: 0 0 48px 8px;
+  color: #8C88A3;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+/* Нижня панель: геометрію з початкового коду збережено. */
+.nav {
+  position: relative;
+  width: 368px;
+  max-width: 100%;
+  height: var(--bar-h);
+  padding: var(--bar-pad);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  background: var(--bar-bg);
+  border-radius: var(--bar-r);
+  box-shadow: 0 8px 28px rgba(40, 30, 90, .10), 0 1px 3px rgba(40, 30, 90, .06);
+}
+.tab {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  display: block;
+  cursor: pointer;
+  font: 400 12px/15px -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  color: var(--label);
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s;
+}
+/* Всі елементи мають ОДНАКОВІ 2 рядки: 24px іконка + 15px назва.
+   Тому «Олекс ШІ» і всі інші назви стоять на одній висоті. */
+.tab-in {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 24px 15px;
+  align-content: end;
+  justify-items: center;
+  gap: 4px;
+  padding: 0 0 10px;
+  border-radius: calc(var(--bar-r) - var(--bar-pad));
+  transition: background .2s;
+}
+.tab-label {
+  display: block;
+  height: 15px;
+  font-size: 12px;
+  line-height: 15px;
+  white-space: nowrap;
+  text-align: center;
+}
+.tab .ico, .tab .spacer {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.tab .ico { color: var(--icon); transition: color .2s; }
+.tab:focus-visible .tab-in { outline: 2px solid #7B5CFF; outline-offset: 1px; }
+.tab.is-active { color: var(--active); font-weight: 600; }
+.tab.is-active .tab-in { background: var(--pill); }
+.tab.is-active .ico { color: var(--active); }
+.tab--oleks.is-active .tab-in { background: none; }
+/* Аватар центрованого персонажа піднятий над навігацією. */
+.oleks-btn {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(20,17,42,.22);
+}
+/* Непрозорий круг закриває центральну частину кільця. */
+.oleks-face {
+  position: relative;
+  z-index: 1;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #4A4358 0%, #2A2630 60%, #121015 100%);
+}
+/* ОРИГІНАЛЬНИЙ персонаж з PNG — без перерисовування.
+   Поставили 36px замість 40px, як просили раніше. */
+.oleks-character {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  user-select: none;
+  pointer-events: none;
+}
+/* Градієнтне кільце присутнє в обох станах; анімація лише для Олекса. */
+.oleks-btn::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #B2A6E6, #7B5CFF, #F0B8FF, #5B3FD6, #9FE3FF, #B2A6E6);
+  z-index: 0;
+}
+.tab--oleks.is-active .oleks-btn { box-shadow: none; }
+.tab--oleks.is-active .oleks-btn::before { animation: oleks-spin 3.6s linear infinite; }
+.tab--oleks.is-active .oleks-btn::after {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--glow),.55) 0%, rgba(var(--glow),.25) 45%, rgba(var(--glow),0) 70%);
+  transform: translateY(4px);
+  animation: oleks-glow 3s ease-in-out infinite;
+  z-index: -2;
+}
+@keyframes oleks-spin { to { transform: rotate(360deg); } }
+@keyframes oleks-glow {
+  0%, 100% { opacity: 1; transform: translateY(4px) scale(1); }
+  50% { opacity: .6; transform: translateY(4px) scale(.93); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab--oleks.is-active .oleks-btn::before,
+  .tab--oleks.is-active .oleks-btn::after { animation: none !important; }
+}
+
+/* Одне інтерактивне меню: сталий розмір і спільна базова лінія підписів. */
+.nav-demo { width: min(368px, 100%); }
+</style>
+</head>
+<body>
+  <!-- SVG-ікони використовуються в меню нижче -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.5 10.2 12 4l7.5 6.2V18a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+</defs></svg>
+
+  <!-- ЄДИНЕ МЕНЮ. Натисни вкладку, щоб перевірити активний стан. -->
+  <main class="nav-demo">
+    <nav class="nav" aria-label="Основна навігація">
+<button type="button" class="tab is-active" aria-current="page" aria-label="Головна"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span class="tab-label">Головна</span></span></button>
+<button type="button" class="tab" aria-label="Події"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-cal"></use></svg><span class="tab-label">Події</span></span></button>
+<button type="button" class="tab tab--oleks" aria-label="Олекс ШІ"><span class="oleks-btn"><span class="oleks-face"><img class="oleks-character" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKEAAAChCAYAAACvUd+2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAj1JREFUeAHt3EFNQ0EYRtEZgoqKwAMCaMIOWCIAMQhgiQAUoAERXeOgpApYTJPbl57j4CU3/+Lly8wR+/o8HAeZ/ctujtjNgJgIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQ3PKWzB7wup1jj+gSkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSm/aAlE57RJeQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZDc7Yi9vt2N0sf7zyhd+/efuITkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhOTyPWHtvz3f6t6u3gtugUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREgu3xPa6625hPcFV7mE5ERIToTkREhOhORESE6E5ObX5+E4ILJ/2U2XkJwIyYmQnAjJiZCcCMmJkNwci/xnvG6n/3xjkUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhueQu2yh6xdY494CqXkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQXL4lW3X1e8Q5vvfPu/uxYS7hxs05fsfGiXDjHp52j2PjREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhu83vCVfUe8RLeB6y5hORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6EAH+5VDNBEGmkigAAAABJRU5ErkJggg==" alt="" draggable="false"></span></span><span class="tab-in"><span class="spacer" aria-hidden="true"></span><span class="tab-label">Олекс ШІ</span></span></button>
+<button type="button" class="tab" aria-label="Подкасти"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg><span class="tab-label">Подкасти</span></span></button>
+<button type="button" class="tab" aria-label="Більше"><span class="tab-in"><svg class="ico" aria-hidden="true"><use href="#i-more"></use></svg><span class="tab-label">Більше</span></span></button>
+</nav>
+  </main>
+
+  <script>
+// Демонстраційна логіка: лише перемикання стану кнопок.
+// У застосунку розробник має прив'язати is-active до поточного маршруту.
+const nav = document.querySelector('.nav');
+nav.addEventListener('click', (event) => {
+  const button = event.target.closest('.tab');
+  if (!button || !nav.contains(button)) return;
+
+  nav.querySelectorAll('.tab').forEach((tab) => {
+    const active = tab === button;
+    tab.classList.toggle('is-active', active);
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
+});
+</script>
+</body>
+</html>
