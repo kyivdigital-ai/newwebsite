@@ -476,6 +476,59 @@ function medvoiceCase(p) {
   return '<section class="medvoice-case" aria-label="Medvoice selected design prototypes"><iframe class="medvoice-frame medvoice-frame--brand-motion" src="medvoice-brand-motion.html" title="Medvoice motion studies" sandbox="allow-scripts"></iframe>'+items.map(x=>'<section class="medvoice-study"><div class="medvoice-study-head"><div><h2>'+e(x.title)+'</h2><p>'+e(x.copy)+'</p></div></div><iframe class="medvoice-frame medvoice-frame--'+x.type+'" src="'+x.file+'" title="'+e(x.label)+'" loading="lazy" sandbox="allow-scripts"></iframe></section>').join('')+'<section class="medvoice-product-pair" aria-label="Medvoice mobile product interfaces"><section class="medvoice-product"><h2>Podcast player</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-podcast-en.html" title="Interactive podcast player" loading="lazy" sandbox="allow-scripts"></iframe></section><section class="medvoice-product"><h2>Live masterclass</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-masterclass-en.html" title="Interactive live masterclass" loading="lazy" sandbox="allow-scripts"></iframe></section></section></section>';
 }
 
+let stopMedvoiceMatrix = null;
+function initMedvoiceMatrix() {
+  const article = root.querySelector('.case--07');
+  if (!article) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'medvoice-project-matrix';
+  canvas.setAttribute('aria-hidden','true');
+  article.prepend(canvas);
+  const ctx=canvas.getContext('2d');
+  if(!ctx){canvas.remove();return;}
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glyphs='01<>/{}[]αβγλμσ∆∑∫';
+  let w=0,h=0,columns=[],raf=0,last=0;
+  function fit(){
+    const nw=article.clientWidth,nh=Math.min(article.offsetHeight,window.innerHeight+32);
+    if(!nw||!nh)return;
+    if(nw!==w||nh!==h){
+      w=nw;h=nh;
+      const dpr=Math.min(devicePixelRatio||1,1.5);
+      canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(h*dpr);
+      canvas.style.width=w+'px';canvas.style.height=h+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      columns=Array.from({length:Math.ceil(w/22)},(_,i)=>({x:i*22+5,y:Math.random()*h,s:18+Math.random()*42,phase:Math.floor(Math.random()*glyphs.length),length:5+Math.floor(Math.random()*7)}));
+    }
+    const rect=article.getBoundingClientRect();
+    canvas.style.transform='translateY('+Math.max(0,Math.min(article.offsetHeight-h,-rect.top))+'px)';
+    return rect.bottom>0&&rect.top<innerHeight;
+  }
+  function draw(t){
+    if(!fit())return;
+    const dt=last?Math.min(.1,(t-last)/1000):0;
+    last=t;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='12px ui-monospace,SFMono-Regular,Consolas,monospace';
+    for(const col of columns){
+      if(!reduced)col.y+=col.s*dt;
+      if(col.y-col.length*17>h)col.y=-Math.random()*100;
+      for(let j=0;j<col.length;j++){
+        const y=col.y-j*17;
+        if(y<0||y>h)continue;
+        const alpha=.24*(1-j/col.length);
+        ctx.fillStyle='rgba(123,92,245,'+alpha+')';
+        ctx.fillText(glyphs[(col.phase+j*3+Math.floor(t/700))%glyphs.length],col.x,y);
+      }
+    }
+  }
+  function frame(t){if(!canvas.isConnected)return;if(t-last>34)draw(t);raf=requestAnimationFrame(frame);}
+  function staticDraw(){draw(0);}
+  if(reduced){staticDraw();addEventListener('scroll',staticDraw,{passive:true});addEventListener('resize',staticDraw);}
+  else raf=requestAnimationFrame(frame);
+  stopMedvoiceMatrix=()=>{cancelAnimationFrame(raf);removeEventListener('scroll',staticDraw);removeEventListener('resize',staticDraw);canvas.remove();};
+}
+
 function project(p) {
   const next = PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];
   document.title = p.title + ' — Stanislav';
@@ -514,6 +567,7 @@ function project(p) {
   navigation(null);
   initViewportAutoplay('.case-video');
   if (p.id === '03') arrangeUkraineGallery();
+  if (p.id === '07') initMedvoiceMatrix();
 }
 
 function archive() {
@@ -644,6 +698,7 @@ function initMediaFeedback() {
 }
 
 function render() {
+  if (stopMedvoiceMatrix) { stopMedvoiceMatrix(); stopMedvoiceMatrix = null; }
   if (berlinClockInterval) { clearInterval(berlinClockInterval); berlinClockInterval = null; }
   if (archiveObserver) { archiveObserver.disconnect(); archiveObserver = null; }
   if (viewportVideoObserver) { viewportVideoObserver.disconnect(); viewportVideoObserver = null; }
