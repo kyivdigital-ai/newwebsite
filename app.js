@@ -59,6 +59,17 @@ const PROJECTS = [
     media:['future system 1.jpg','future system 2.jpg','future system 3.jpg','future system 5.mp4','future system 6.mp4']
   },
   {
+    id:'08',
+    title:'Acorn',
+    website:'https://acorn.me/',
+    category:'Packaging / Graphic Design',
+    role:'Packaging Design',
+    year:'2026',
+    description:'I designed packaging for Acorn, working on the graphic presentation of the product.',
+    cover:'acorn1.png',
+    media:['acorn1.png','acorn2.avif','acorn3.avif']
+  },
+  {
     id:'05',
     title:'Upcoming Urban',
     category:'Branding / Web design',
