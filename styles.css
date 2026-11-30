@@ -1529,3 +1529,5 @@ body { font-weight:400; }
 .site-footer .footer-contacts a{display:inline-block;overflow-wrap:anywhere;text-decoration:none}
 .site-footer .footer-contacts a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.site-footer{align-items:flex-start;flex-direction:column;gap:10px}.site-footer .footer-contacts{font-size:12px;gap:8px 18px}}
+
+.site-header{height:auto;min-height:var(--header);padding-block:14px;row-gap:12px;grid-template-columns:minmax(0,1fr) auto}.header-contacts{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px clamp(18px,3vw,42px);font-size:var(--label-size,12px);line-height:1.4;min-width:0}.header-contacts a{overflow-wrap:anywhere;min-width:0}.header-contacts a:hover{text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.site-header{padding-block:12px;row-gap:10px}.header-contacts{font-size:12px;gap:6px 16px}}
