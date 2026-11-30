@@ -5,6 +5,17 @@
  */
 const PROJECTS = [
   {
+    id:'07',
+    title:'Medvoice',
+    website:'https://platform.medvoice.net/ua',
+    category:'Digital Product / UX/UI',
+    role:'Interface Design / Interaction Prototyping',
+    year:'2024–2026',
+    description:'Medvoice is a Ukrainian continuing education platform for healthcare professionals. My design work focused on interfaces for Oleks, its AI assistant for clinical thinking, and the mobile navigation that connects it with the wider learning experience. The selected prototypes explore clear entry points, prompt discovery and a distinctive pixel character.',
+    cover:'medvoice-cover.svg',
+    media:[]
+  },
+  {
     id:'01',
     title:'PDF Magazine',
     website:'https://pdf-mag.com/',
@@ -82,17 +93,6 @@ const PROJECTS = [
       {role:'Post Production',name:'Stanislav Ryabchik'},
       {role:'Set Design',name:'@studiobritz'}
     ]
-  },
-  {
-    id:'07',
-    title:'Medvoice',
-    website:'https://platform.medvoice.net/ua',
-    category:'Digital Product / UX/UI',
-    role:'Interface Design / Interaction Prototyping',
-    year:'2024–2026',
-    description:'Medvoice is a Ukrainian continuing education platform for healthcare professionals. My design work focused on interfaces for Oleks, its AI assistant for clinical thinking, and the mobile navigation that connects it with the wider learning experience. The selected prototypes explore clear entry points, prompt discovery and a distinctive pixel character.',
-    cover:'medvoice-cover.svg',
-    media:[]
   }
 ];
 
@@ -473,7 +473,7 @@ function medvoiceCase(p) {
     {n:'02',title:'Five destinations. One distinctive character.',copy:'Home, events, Oleks AI, podcasts and more share a single bottom navigation. Select Oleks to activate the rotating gradient ring and soft glow; selecting another tab returns the character to its idle state.',file:'medvoice-nav.html',type:'navigation',label:'Interactive five-tab navigation'},
     {n:'03',title:'Exploring motion on mobile',copy:'Three approaches to example questions — automatic rotation, swipe and expansion — explore how prompts can be discovered on a small screen. Switch between the variants to compare the interactions.',file:'medvoice-motion.html',type:'mobile',label:'Mobile prompt animation concepts'}
   ];
-  return '<section class="medvoice-case" aria-label="Medvoice selected design prototypes"><img class="medvoice-case-cover" src="medvoice-cover.svg" alt="Medvoice — original animated Oleks character">'+items.map(x=>'<section class="medvoice-study"><div class="medvoice-study-head"><div><h2>'+e(x.title)+'</h2><p>'+e(x.copy)+'</p></div></div><iframe class="medvoice-frame medvoice-frame--'+x.type+'" src="'+x.file+'" title="'+e(x.label)+'" loading="lazy" sandbox="allow-scripts"></iframe></section>').join('')+'<section class="medvoice-product-pair" aria-label="Medvoice mobile product interfaces"><section class="medvoice-product"><h2>Podcast player</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-podcast-en.html" title="Interactive podcast player" loading="lazy" sandbox="allow-scripts"></iframe></section><section class="medvoice-product"><h2>Live masterclass</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-masterclass-en.html" title="Interactive live masterclass" loading="lazy" sandbox="allow-scripts"></iframe></section></section></section>';
+  return '<section class="medvoice-case" aria-label="Medvoice selected design prototypes"><iframe class="medvoice-frame medvoice-frame--brand-motion" src="medvoice-brand-motion.html" title="Medvoice motion studies" sandbox="allow-scripts"></iframe>'+items.map(x=>'<section class="medvoice-study"><div class="medvoice-study-head"><div><h2>'+e(x.title)+'</h2><p>'+e(x.copy)+'</p></div></div><iframe class="medvoice-frame medvoice-frame--'+x.type+'" src="'+x.file+'" title="'+e(x.label)+'" loading="lazy" sandbox="allow-scripts"></iframe></section>').join('')+'<section class="medvoice-product-pair" aria-label="Medvoice mobile product interfaces"><section class="medvoice-product"><h2>Podcast player</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-podcast-en.html" title="Interactive podcast player" loading="lazy" sandbox="allow-scripts"></iframe></section><section class="medvoice-product"><h2>Live masterclass</h2><iframe class="medvoice-frame medvoice-frame--product" src="medvoice-masterclass-en.html" title="Interactive live masterclass" loading="lazy" sandbox="allow-scripts"></iframe></section></section></section>';
 }
 
 function project(p) {
