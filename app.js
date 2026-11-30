@@ -551,7 +551,6 @@ function project(p) {
           '</div>'
         ].join('') : '',
       '</div>',
-      p.id === '05' ? '<iframe class="urban-chrome-motion" src="urban-chrome-motion.html" title="Urban chrome motion study" loading="lazy" sandbox="allow-scripts"></iframe>' : '',
       '<div class="case-gallery">',gallery(p),haticeMobileGallery(p),'</div>',
       medvoiceCase(p),
       p.credits && p.credits.length ? [
