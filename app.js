@@ -441,6 +441,18 @@ function arrangeUkraineGallery() {
   });
 }
 
+function haticeMobileGallery(p) {
+  if (p.id !== '02') return '';
+  const files = ['haticeschmidtiphone1.PNG', 'haticeschmidtiphone2.PNG', 'haticeschmidtiphone3.mov'];
+  return '<section class="hatice-mobile-row" aria-label="Hatice Schmidt mobile website">'+files.map((file,i)=>{
+    const label='Hatice Schmidt — mobile website '+(i+1);
+    const media=i===2
+      ? '<video class="case-video" src="'+mediaFile(file)+'" controls autoplay muted loop playsinline preload="metadata" aria-label="'+e(label)+'">Video playback is not supported.</video>'
+      : '<img src="'+mediaFile(file)+'" alt="'+e(label)+'" loading="lazy" decoding="async">';
+    return '<figure class="gallery-item'+(i===2?' gallery-item--video':'')+'">'+media+'</figure>';
+  }).join('')+'</section>';
+}
+
 function project(p) {
   const next = PROJECTS[(PROJECTS.indexOf(p)+1)%PROJECTS.length];
   document.title = p.title + ' — Stanislav';
@@ -462,7 +474,7 @@ function project(p) {
           '</div>'
         ].join('') : '',
       '</div>',
-      '<div class="case-gallery">',gallery(p),'</div>',
+      '<div class="case-gallery">',gallery(p),haticeMobileGallery(p),'</div>',
       p.credits && p.credits.length ? [
         '<section class="case-credits" aria-label="Project credits">',
           '<h2 class="case-credits-heading micro">Credits</h2>',
