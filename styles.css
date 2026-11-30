@@ -1507,3 +1507,5 @@ body { font-weight:400; }
 .medvoice-frame--login{height:810px}.medvoice-case-cover{max-height:70vh;object-fit:contain;background:#17161b}.medvoice-frame--desktop{height:1050px}.medvoice-frame--mobile{height:1140px}@media(max-width:700px){.medvoice-frame--login{height:800px}.medvoice-frame--desktop{height:1000px}.medvoice-frame--mobile{height:1100px}}
 
 .medvoice-case-cover{width:100%;height:auto;max-height:none;object-fit:contain;background:#F4F4F8}.medvoice-frame--login{height:1040px}@media(max-width:700px){.medvoice-frame--login{height:1020px}}
+
+.medvoice-study-head{display:block}.medvoice-study-head>div{max-width:680px;margin-inline:auto}.medvoice-study-head p{margin:0}.medvoice-study-head h2{margin-bottom:14px}
