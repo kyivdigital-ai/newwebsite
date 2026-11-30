@@ -9,9 +9,9 @@ const PROJECTS = [
     title:'Medvoice',
     website:'https://platform.medvoice.net/ua',
     category:'Digital Product / UX/UI',
-    role:'Interface Design / Interaction Prototyping',
+    role:'Art Direction / Digital Product / UX/UI',
     year:'2024–2026',
-    description:'Medvoice is a Ukrainian continuing education platform for healthcare professionals. My design work focused on interfaces for Oleks, its AI assistant for clinical thinking, and the mobile navigation that connects it with the wider learning experience. The selected prototypes explore clear entry points, prompt discovery and a distinctive pixel character.',
+    description:'Interface design and interaction prototyping for a Ukrainian healthcare education platform, including its AI assistant Oleks and mobile navigation.',
     cover:'medvoice-cover.svg',
     media:[]
   },
@@ -22,7 +22,7 @@ const PROJECTS = [
     category:'Editorial / Publishing',
     role:'Art Direction / Editorial Design',
     year:'2025–2026',
-    description:'I developed the art direction and editorial design for PDF Magazine, a publication about music and art, drawing inspiration from the early issues of The Face.',
+    description:'I developed the art direction and editorial design for a publication about music and art drawing inspiration from the early issues of The Face.',
     cover:'project pdf 1.2.jpg',
     media:['project pdf 1.jpg','project pdf 1.1.jpg','project pdf 1.2.jpg','project pdf 1.3.jpg','project pdf 1.4.jpg','project pdf 1.5.jpg','project pdf 1.6.jpg','project pdf 1.7.jpg','pdf-mag-spreads.jpg','project pdf 1.8.mp4','pdf mag.mp4',"IMG_4999.jpg","IMG_4998.jpg","IMG_4996.jpg","IMG_4995.jpg","✦˚₊‧ PDF Magazine ‧₊˚✦ @pdf_mag_ A Berlin-Athens-based independent living document of pop cultur 2.mp4"]
   },
@@ -33,7 +33,7 @@ const PROJECTS = [
     category:'Beauty / Design',
     role:'Design / Studio Collaboration',
     year:'2025',
-    description:'I worked on visual design for beauty brand HATICE SCHMIDT in collaboration with a studio in 2025.',
+    description:'I worked on visual design for a beauty brand in collaboration with a studio.',
     cover:'project hatice schmidt 2.3.jpg',
     media:['project hatice.mp4','project hatice 2.2.jpg','project hatice schmidt 2.3.jpg','Screen Recording 2026-11-25 at 13.47.33.mp4','Screen Recording 2026-11-25 at 13.49.48.mp4']
   },
@@ -41,9 +41,9 @@ const PROJECTS = [
     id:'03',
     title:'Ukraine Design Week',
     category:'Brand identity / Visual communication',
-    role:'Art Direction / Visual Identity',
+    role:'Art Direction',
     year:'2024–2026',
-    description:'I developed the visual identity and festival communications for Ukraine Design Week across 2024–2026.',
+    description:'I developed the visual identity and festival communications.',
     cover:'project ukraine design 3.2.jpg',
     media:['project ukraine design 3.2.jpg','project ukraine design week 3.4.jpg','ukraine design.WEBP','ukraine design.JPG','ukraine design 1.jpg','btnv6891 copy.jpg','5237-scaled copy.jpg','5046-scaled copy.jpg','project ukraine design 3.3.mp4']
   },
@@ -52,9 +52,9 @@ const PROJECTS = [
     title:'Future Systems',
     website:'https://futuresystems.services/',
     category:'Creative / Production',
-    role:'Web Design / Retouching / Post-Production',
+    role:'Retouching / Post-Production',
     year:'2025–2026',
-    description:'I designed the Future Systems website and worked on photo retouching and post-production for still and moving images.',
+    description:'I designed the website and worked on photo retouching and post-production for still and moving images.',
     cover:'future system 1.jpg',
     media:['future system 1.jpg','future system 2.jpg','future system 3.jpg','future system 5.mp4','future system 6.mp4']
   },
@@ -65,7 +65,7 @@ const PROJECTS = [
     category:'Packaging / Graphic Design',
     role:'Packaging Design',
     year:'2026',
-    description:'I designed packaging for Acorn, working on the graphic presentation of the product.',
+    description:'Packaging design and graphic presentation of the product.',
     cover:'acorn1.png',
     media:['acorn1.png','acorn2.avif','acorn3.avif']
   },
@@ -86,7 +86,7 @@ const PROJECTS = [
     category:'Fashion / Post-production',
     role:'Post Production',
     year:'2026',
-    description:'I worked on post-production and retouching for the L./AB с/о Off-White campaign.',
+    description:'I worked on post-production and retouching for the L./AB c/o Off-White campaign.',
     cover:'offwhite2.jpg',
     media:['offwhite2.jpg','offwhite3.jpg','offwhite4.jpg','offwhite5.jpg','offwhite6.jpg','offwhite7.jpg'],
     credits:[
