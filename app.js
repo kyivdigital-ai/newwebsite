@@ -363,7 +363,7 @@ function home() {
         '</div>',
         '<div class="contact-column contact-location">',
           '<h2 class="contact-pill">Location</h2>',
-          '<p>Based in Berlin.</p>',
+          '<p>Currently in Berlin.</p>',
           '<div class="berlin-local">',
             '<time class="berlin-clock" id="berlin-clock" aria-label="Current local time in Berlin">--:-- (CET)</time>',
             '<span class="berlin-weather" id="berlin-weather" hidden></span>',
