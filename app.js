@@ -77,7 +77,7 @@ const PROJECTS = [
     year:'2027',
     description:'I’m developing the visual identity and website for Urban, a work in progress for 2027.',
     cover:'urban1.jpg',
-    media:['urban1.jpg','urban 2.jpg','urban3.jpg','urban 4.jpg','urban 5.jpg','urban4.jpg']
+    media:['urban1.jpg','urban 2.jpg','urban3.jpg','urban 4.jpg','urban 5.jpg','urban4.jpg','urban10.jpg']
   },
   {
     id:'06',
@@ -124,6 +124,18 @@ const ARCHIVE_REEL_MEDIA = [
 ];
 
 const ARCHIVE_MEDIA = [
+  "arhice1.1.jpg",
+  "arhice1.2.jpg",
+  "arhice1.3.jpg",
+  "arhice1.4.jpg",
+  "arhice1.5.jpg",
+  "arhice1.6.jpg",
+  "arhice1.7.jpg",
+  "arhice1.8.jpg",
+  "arhice1.9.jpg",
+  "arhice1.10.jpg",
+  "arhice1.11.jpg",
+  "arhice1.13.jpg",
   'another project21.jpg',
   'another project11.jpg',
   'another project 27.jpg',
