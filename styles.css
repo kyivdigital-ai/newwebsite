@@ -1749,3 +1749,22 @@ html[data-theme="dark"] .archive-grid .archive-item img {background:transparent;
 @media (prefers-reduced-motion:reduce) {
   .archive-orbit .archive-orbit-card {will-change:auto;}
 }
+
+/* Frosted glass archive entry; keep the label free of chevrons. */
+.archive-orbit .archive-orbit-enter {
+  gap:0;
+  padding:12px 25px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:4px;
+  background:rgba(245,245,245,.56);
+  color:#171715;
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  transition:background .2s ease;
+}
+.archive-orbit .archive-orbit-enter span {display:none;}
+.archive-orbit .archive-orbit-enter:hover {background:rgba(245,245,245,.75);text-decoration:none;}
+html[data-theme="dark"] .archive-orbit .archive-orbit-enter {background:rgba(25,25,25,.55);color:#f5f5f5;border-color:rgba(255,255,255,.22);}
+html[data-theme="dark"] .archive-orbit .archive-orbit-enter:hover {background:rgba(25,25,25,.75);}
+@media (max-width:620px) {.archive-orbit .archive-orbit-enter {padding:9px 18px;}}
