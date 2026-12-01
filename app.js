@@ -112,21 +112,29 @@ PROJECTS.sort((a,b)=>["05","08","06","01","04","07","03","02"].indexOf(a.id)-["0
 // Edit this list to change the order or include new uploaded files.
 // Duplicated source videos and invalid 2-byte uploads are excluded.
 const ARCHIVE_REEL_MEDIA = [
-  "video1.mp4",
   "arhice1.1.jpg",
+  "another project 27.jpg",
   "arhice1.2.jpg",
-  "video6.mp4",
+  "video1.mp4",
   "arhice1.3.jpg",
+  "another project11.jpg",
   "arhice1.4.jpg",
-  "video2.mp4",
+  "another project18.jpg",
+  "video6.mp4",
   "arhice1.5.jpg",
+  "another project2.jpg",
   "arhice1.6.jpg",
-  "video7.mp4",
+  "another project13.jpg",
+  "video2.mp4",
   "arhice1.7.jpg",
+  "another project 23.jpg",
   "arhice1.8.jpg",
-  "video4.mp4",
+  "another project 33.jpg",
+  "video7.mp4",
   "arhice1.9.jpg",
+  "another project8.jpg",
   "arhice1.10.jpg",
+  "another project25.jpg",
   "arhice1.13.jpg"
 ];
 
@@ -297,27 +305,17 @@ function home() {
         '<img class="hover-preview" src="',mediaFile(p.cover),'" alt="" loading="',i<2?'eager':'lazy','">',
         '</a></article>'
       ].join('')).join(''),
-      '<article class="work-row archive-index-row">',
-        '<a class="work-link archive-index-link" href="#/archive" aria-label="Open visual archive">',
-          '<span class="work-title archive-index-title">Archive</span>',
-          
-        '</a>',
-        '<div class="archive-reel-wrap">',
-          '<div class="archive-reel" id="archive-reel" role="region" aria-label="Scroll through archive photos and videos" tabindex="0">',
-            ARCHIVE_REEL_MEDIA.map((file,i) => {
-              const src = mediaFile(file);
-              const label = 'Open archive item ' + (i+1);
-              if (/\.mp4$/i.test(file)) return '<a class="archive-reel-item" href="#/archive" aria-label="'+label+'"><video class="archive-index-video" src="'+src+'" autoplay muted loop playsinline preload="none" aria-hidden="true"></video></a>';
-              return '<a class="archive-reel-item" href="#/archive" aria-label="'+label+'"><img src="'+src+'" loading="lazy" decoding="async" alt=""></a>';
-            }).join(''),
-          '</div>',
-          '<div class="archive-reel-controls">',
-            '<span class="archive-reel-position" aria-hidden="true"><span class="archive-reel-number">01</span> / '+String(ARCHIVE_REEL_MEDIA.length).padStart(2,'0')+'</span>',
-            '<span class="archive-reel-progress" aria-hidden="true"><span></span></span>',
-            '<button class="archive-reel-toggle" type="button" aria-label="Pause automatic archive slideshow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>',
-            '<button class="archive-reel-prev" type="button" aria-label="Scroll archive images left"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>',
-            '<button class="archive-reel-next" type="button" aria-label="Scroll archive images right"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>',
-          '</div>',
+      '<article class="work-row archive-index-row archive-orbit-row">',
+        '<div class="archive-orbit" id="archive-reel" role="region" aria-label="Rotating archive preview" tabindex="0">',
+          '<a class="archive-orbit-enter" href="#/archive" aria-label="Open visual archive"><span aria-hidden="true">‹</span> Archive <span aria-hidden="true">›</span></a>',
+          ARCHIVE_REEL_MEDIA.map((file,i) => {
+            const src = mediaFile(file);
+            const media = /\.mp4$/i.test(file)
+              ? '<video class="archive-index-video" src="'+src+'" muted loop playsinline preload="metadata" aria-hidden="true"></video>'
+              : '<img src="'+src+'" loading="lazy" decoding="async" alt="">';
+            return '<a class="archive-reel-item archive-orbit-card" href="#/archive" aria-label="Open archive, preview '+(i+1)+'" tabindex="-1">'+media+'</a>';
+          }).join(''),
+          '<button class="archive-orbit-toggle" type="button" aria-label="Pause archive animation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>',
         '</div>',
       '</article>',
     '</section>',
@@ -408,105 +406,114 @@ function initViewportAutoplay(selector) {
 }
 
 function initArchiveTeaser() {
-  const track = root.querySelector('#archive-reel');
-  if (!track) return;
-  const wrap = track.closest('.archive-reel-wrap');
-  const items = Array.from(track.querySelectorAll('.archive-reel-item'));
-  const previous = wrap.querySelector('.archive-reel-prev');
-  const next = wrap.querySelector('.archive-reel-next');
-  const toggle = wrap.querySelector('.archive-reel-toggle');
-  const number = wrap.querySelector('.archive-reel-number');
-  const progress = wrap.querySelector('.archive-reel-progress > span');
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stage = root.querySelector('.archive-orbit');
+  if (!stage) return;
+  const cards = Array.from(stage.querySelectorAll('.archive-orbit-card'));
+  const toggle = stage.querySelector('.archive-orbit-toggle');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  let paused = motion.matches || saveData;
-  let visible = false;
-  let hovered = false;
-  let touching = false;
-  let lastAction = performance.now();
-  let observer = null;
-  let timer = null;
-  const maxScroll = () => Math.max(0,track.scrollWidth - track.clientWidth);
-  const positions = () => {
-    const start = track.getBoundingClientRect().left;
-    return items.map(item => item.getBoundingClientRect().left - start + track.scrollLeft);
+  const videos = cards.map(card => card.querySelector('video'));
+  let phase = -.32, width = 0, height = 0, visible = false, paused = motion.matches || saveData;
+  let frame = 0, lastTime = 0, pointer = null, suppressClick = false, lastVideoCheck = 0;
+  let observer = null, resize = null;
+  const tau = Math.PI * 2;
+  const draw = (time = 0) => {
+    const mobile = width < 620;
+    const rx = width * (mobile ? .32 : .365);
+    const tilt = height * (mobile ? .13 : .205);
+    const ry = height * (mobile ? .19 : .21);
+    cards.forEach((card,i) => {
+      const angle = phase + i * tau/cards.length;
+      const depth = Math.sin(angle);
+      const x = Math.cos(angle)*rx;
+      const y = -Math.cos(angle)*tilt + depth*ry;
+      const scale = 1 + depth*.18;
+      card.style.transform = 'translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) translate(-50%,-50%) scale('+scale.toFixed(3)+')';
+      card.style.zIndex = String(Math.round((depth+1)*100)+1);
+      if (videos[i] && time-lastVideoCheck > 500) {
+        const video = videos[i];
+        if (visible && !paused && !motion.matches && !saveData && depth > -.15 && document.visibilityState === 'visible') {
+          if (video.paused) video.play().catch(()=>{});
+        } else if(!video.paused) video.pause();
+      }
+    });
+    if (time-lastVideoCheck > 500) lastVideoCheck = time;
   };
-  const update = () => {
-    const max = maxScroll();
-    const left = Math.max(0,track.scrollLeft);
-    let active = 0;
-    positions().forEach((pos,i) => { if (pos <= left + 8) active = i; });
-    if (max > 0 && left >= max - 3) active = items.length - 1;
-    number.textContent = String(active + 1).padStart(2,'0');
-    progress.style.transform = 'scaleX('+(max ? Math.max(0,Math.min(1,left/max)) : 1)+')';
-    previous.disabled = next.disabled = max < 4;
+  const measure = () => {width=stage.clientWidth;height=stage.clientHeight;draw();};
+  const tick = time => {
+    frame = 0;
+    if (!visible || paused || pointer || document.visibilityState !== 'visible') {lastTime=0;return;}
+    if(lastTime) phase = (phase + Math.min(time-lastTime,50)*tau/38000)%tau;
+    lastTime=time;
+    draw(time);
+    frame=requestAnimationFrame(tick);
   };
-  const updateToggle = () => {
-    toggle.setAttribute('aria-label',paused ? 'Start automatic archive slideshow' : 'Pause automatic archive slideshow');
-    toggle.title = paused ? 'Play' : 'Pause';
-    toggle.querySelector('path').setAttribute('d',paused ? 'M9 5l11 7-11 7z' : 'M9 5v14M15 5v14');
+  const sync = () => {
+    if(frame) cancelAnimationFrame(frame);
+    frame=0;lastTime=0;
+    if(visible && !paused && !pointer && document.visibilityState === 'visible') frame=requestAnimationFrame(tick);
+    else videos.forEach(video=>{if(video)video.pause();});
   };
-  const move = direction => {
-    const left = track.scrollLeft;
-    const max = maxScroll();
-    if (max < 4) return;
-    const offsets = positions();
-    const target = direction > 0
-      ? (left >= max - 4 ? 0 : Math.min(max,offsets.find(pos => pos > left + 8) ?? max))
-      : (left <= 4 ? max : Math.max(0,offsets.filter(pos => pos < left - 8).pop() ?? 0));
-    track.scrollTo({left:target,behavior:motion.matches ? 'instant' : 'smooth'});
-    lastAction = performance.now();
+  const updateToggle=()=>{
+    toggle.setAttribute('aria-label',paused?'Play archive animation':'Pause archive animation');
+    toggle.title=paused?'Play':'Pause';
+    toggle.querySelector('path').setAttribute('d',paused?'M9 5l11 7-11 7z':'M9 5v14M15 5v14');
   };
-  previous.addEventListener('click',() => move(-1));
-  next.addEventListener('click',() => move(1));
-  toggle.addEventListener('click',() => {
-    paused = !paused;
-    lastAction = performance.now();
-    updateToggle();
+  toggle.addEventListener('click',()=>{paused=!paused;updateToggle();sync();});
+  stage.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+    event.preventDefault();
+    phase += (event.key==='ArrowRight'?-1:1)*tau/cards.length;
+    draw();
   });
-  track.addEventListener('keydown',event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      move(event.key === 'ArrowLeft' ? -1 : 1);
+  stage.addEventListener('pointerdown',event=>{
+    if(event.button!==0 || event.target.closest('.archive-orbit-toggle,.archive-orbit-enter'))return;
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,phase,dragging:false};
+    suppressClick=false;
+    sync();
+  });
+  stage.addEventListener('pointermove',event=>{
+    if(!pointer || event.pointerId!==pointer.id)return;
+    const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
+    if(!pointer.dragging && Math.abs(dx)>7 && Math.abs(dx)>Math.abs(dy)){
+      pointer.dragging=true;
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add('is-dragging');
     }
+    if(pointer.dragging){phase=pointer.phase+dx/Math.max(80,width)*tau*1.1;draw();}
   });
-  track.addEventListener('scroll',update,{passive:true});
-  track.addEventListener('wheel',() => {lastAction = performance.now();},{passive:true});
-  wrap.addEventListener('pointerenter',event => {if(event.pointerType === 'mouse') hovered = true;});
-  wrap.addEventListener('pointerleave',() => {hovered = false; lastAction = performance.now();});
-  track.addEventListener('touchstart',() => {touching = true;},{passive:true});
-  const endTouch = () => {touching = false;lastAction = performance.now();};
-  track.addEventListener('touchend',endTouch,{passive:true});
-  track.addEventListener('touchcancel',endTouch,{passive:true});
-  const changeMotion = () => {if(motion.matches) paused = true; updateToggle();};
-  motion.addEventListener('change',changeMotion);
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      lastAction = performance.now();
-    },{threshold:.35});
-    observer.observe(track);
-  } else visible = true;
-  timer = setInterval(() => {
-    if (!paused && visible && !hovered && !touching &&
-        !track.contains(document.activeElement) &&
-        document.visibilityState === 'visible' &&
-        performance.now() - lastAction > 3000) move(1);
-  },250);
-  const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
-  if (resize) {resize.observe(track);items.forEach(item => resize.observe(item));}
-  window.addEventListener('resize',update);
-  stopArchiveTeaser = () => {
-    clearInterval(timer);
-    if(observer) observer.disconnect();
-    if(resize) resize.disconnect();
-    motion.removeEventListener('change',changeMotion);
-    window.removeEventListener('resize',update);
+  const endPointer=event=>{
+    if(!pointer || event.pointerId!==pointer.id)return;
+    suppressClick=pointer.dragging;
+    pointer=null;
+    stage.classList.remove('is-dragging');
+    sync();
   };
-  if (motion.matches || saveData) track.querySelectorAll('video').forEach(video => {video.removeAttribute('autoplay');video.pause();});
-  else initViewportAutoplay('.archive-index-video');
-  updateToggle();
-  update();
+  stage.addEventListener('pointerup',endPointer);
+  stage.addEventListener('pointercancel',endPointer);
+  stage.addEventListener('lostpointercapture',endPointer);
+  stage.addEventListener('pointerleave',event=>{if(pointer&&!pointer.dragging)endPointer(event);});
+  stage.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false;}},true);
+  stage.addEventListener('dragstart',event=>event.preventDefault());
+  const changeMotion=()=>{if(motion.matches)paused=true;updateToggle();sync();};
+  motion.addEventListener('change',changeMotion);
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.08});
+    observer.observe(stage);
+  } else visible=true;
+  if('ResizeObserver' in window){resize=new ResizeObserver(measure);resize.observe(stage);}
+  window.addEventListener('resize',measure);
+  stopArchiveTeaser=()=>{
+    if(frame)cancelAnimationFrame(frame);
+    if(observer)observer.disconnect();
+    if(resize)resize.disconnect();
+    window.removeEventListener('resize',measure);
+    document.removeEventListener('visibilitychange',sync);
+    motion.removeEventListener('change',changeMotion);
+    videos.forEach(video=>{if(video)video.pause();});
+  };
+  measure();updateToggle();sync();
 }
 function gallery(p) {
   return p.media.map((file,i) => {
