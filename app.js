@@ -302,7 +302,9 @@ function home() {
         '<span class="work-title',p.title.length > 21 ? ' work-title-long' : '','">',e(p.title),'</span>',
         '<span class="work-label micro">',e(p.category),'</span>',
         
-        '<img class="hover-preview" src="',mediaFile(p.cover),'" alt="" loading="',i<2?'eager':'lazy','">',
+        p.id === '07'
+          ? '<iframe class="hover-preview medvoice-index-motion" src="medvoice-typography-motion.html" title="Medvoice animated typography" tabindex="-1" aria-hidden="true" loading="lazy" sandbox="allow-scripts"></iframe>'
+          : '<img class="hover-preview" src="'+mediaFile(p.cover)+'" alt="" loading="'+(i<2?'eager':'lazy')+'">',
         '</a></article>'
       ].join('')).join(''),
       '<article class="work-row archive-index-row archive-orbit-row">',
