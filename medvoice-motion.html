@@ -32,9 +32,9 @@
 <div class="prototype-head">
   <div class="prototype-title"><strong>Example question animations</strong></div>
   <div class="tabs" role="tablist" aria-label="Animation variant">
-    <button class="tab" type="button" role="tab" data-mode="rotate" aria-controls="rotate" aria-selected="true">01 · Auto-rotate</button>
-    <button class="tab" type="button" role="tab" data-mode="swipe" aria-controls="swipe" aria-selected="false">02 · Swipe</button>
-    <button class="tab" type="button" role="tab" data-mode="expand" aria-controls="expand" aria-selected="false">03 · Expand</button>
+    <button class="tab" type="button" role="tab" data-mode="rotate" aria-controls="rotate" aria-selected="true">01 Auto-rotate</button>
+    <button class="tab" type="button" role="tab" data-mode="swipe" aria-controls="swipe" aria-selected="false">02 Swipe</button>
+    <button class="tab" type="button" role="tab" data-mode="expand" aria-controls="expand" aria-selected="false">03 Expand</button>
   </div>
 </div>
 
@@ -54,7 +54,7 @@
       <section class="mode active" id="rotate" role="tabpanel" aria-label="Automatic question rotation">
         <div class="section-top"><h2>Example questions</h2><span class="meta" id="rot-count">01 / 04</span></div>
         <div class="rotator"><button class="rotator-main" id="rot-main" type="button" aria-label="Insert question into input"><span class="content" id="rot-content"><span class="index">01</span><span class="question" id="rot-question">Severe preeclampsia — when to deliver and when to prolong pregnancy?</span></span><svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><div class="rotator-progress" aria-hidden="true"><div class="fill" id="progress"></div></div></div>
-        <div class="rotator-controls"><div class="rotator-dots" id="rot-dots" aria-label="Choose a question"></div><button class="pause" type="button" id="pause" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg><span id="pause-text">Pause</span></button></div>
+        
       </section>
       <section class="mode" id="swipe" role="tabpanel" aria-label="Swipeable questions" hidden>
         <div class="section-top"><h2>Example questions</h2><span class="meta" id="swipe-count">01 / 04</span></div>
@@ -87,13 +87,11 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const pad = n => String(n+1).padStart(2,'0');
 function choose(i){input.value=questions[i]; input.focus(); input.setSelectionRange(input.value.length,input.value.length); status.textContent=''; if(active==='rotate') stop();}
 function clearClock(){if(interval){clearInterval(interval);interval=null;}}
-function stop(){paused=true;clearClock();$('#progress').classList.add('stopped');$('#pause').setAttribute('aria-pressed','true');$('#pause-text').textContent='Resume';$('#pause svg').innerHTML='<path d="M5 3v10l8-5z"/>';}
-function start(){if(active!=='rotate'||reduced.matches||document.hidden)return;paused=false;clearClock();$('#pause').setAttribute('aria-pressed','false');$('#pause-text').textContent='Pause';$('#pause svg').innerHTML='<rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/>';resetProgress();interval=setInterval(()=>showRotate((selected+1)%questions.length),5500);}
+function stop(){paused=true;clearClock();$('#progress').classList.add('stopped');}
+function start(){if(active!=='rotate'||reduced.matches||document.hidden)return;paused=false;clearClock();resetProgress();interval=setInterval(()=>showRotate((selected+1)%questions.length),5500);}
 function resetProgress(){const el=$('#progress');el.classList.remove('stopped');el.style.animation='none';void el.offsetWidth;el.style.animation='';if(paused||reduced.matches)el.classList.add('stopped');}
 function showRotate(i){selected=i;$('#rot-count').textContent=pad(i)+' / 04';$('#rot-main').setAttribute('aria-label','Insert into input: '+questions[i]);const content=$('#rot-content');content.classList.remove('up');void content.offsetWidth;content.querySelector('.index').textContent=pad(i);$('#rot-question').textContent=questions[i];if(!reduced.matches)content.classList.add('up');all('.dot').forEach((el,j)=>el.setAttribute('aria-current',String(i===j)));resetProgress();}
-const dots=$('#rot-dots');questions.forEach((text,i)=>{const button=document.createElement('button');button.type='button';button.className='dot';button.setAttribute('aria-label','Question '+(i+1));button.setAttribute('aria-current',String(i===0));button.addEventListener('click',()=>{showRotate(i);if(!paused)start();});dots.appendChild(button);});
 $('#rot-main').addEventListener('click',()=>choose(selected));
-$('#pause').addEventListener('click',()=>{if(paused)start();else stop();});
 /* True native horizontal scroll-snap carousel, plus arrow buttons */
 const scroller=$('#swipe-list');const cardRefs=[];
 questions.forEach((text,i)=>{const button=document.createElement('button');button.type='button';button.className='swipe-card';button.setAttribute('aria-label','Use question: '+text);button.innerHTML='<span class="card-no">QUESTION '+pad(i)+'</span><span class="card-content"></span><span class="card-end"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>';button.querySelector('.card-content').textContent=text;button.addEventListener('click',()=>choose(i));scroller.appendChild(button);cardRefs.push(button);});
@@ -113,6 +111,7 @@ all('.tab').forEach(tab=>tab.addEventListener('click',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearClock();else if(active==='rotate'&&!paused)start();});
 reduced.addEventListener('change',()=>{if(reduced.matches)stop();else if(active==='rotate')start();});
 input.addEventListener('focus',()=>{if(active==='rotate'&&!paused)stop();});
+input.addEventListener('blur',()=>{if(active==='rotate'&&!reduced.matches)start();});
 $('#ask').addEventListener('submit',e=>{e.preventDefault();if(!input.value.trim()){input.focus();return;}status.textContent='This is an interface prototype; AI responses are not connected.';});
 showRotate(0);syncSwipe();if(!reduced.matches)start();else stop();
 })();
