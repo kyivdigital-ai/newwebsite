@@ -296,6 +296,13 @@ function initBerlinClock() {
 function home() {
   document.title = 'Stanislav — Selected Work';
   root.innerHTML = [
+    '<div class="availability-bar" aria-label="Work availability">',
+      '<a class="availability-link" href="mailto:hi.stanislavryabchik@gmail.com" aria-label="Open to full-time roles and freelance projects. Get in touch by email.">',
+        '<span class="availability-dot" aria-hidden="true"></span>',
+        '<span>Open to full-time roles &amp; freelance projects</span>',
+        '<svg class="availability-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg>',
+      '</a>',
+    '</div>',
     '<section class="work-list" id="work" aria-label="Selected work">',
       PROJECTS.map((p,i) => [
         '<article class="work-row"><a class="work-link" href="', route(p.id), '" aria-label="Open ', e(p.title), '">',
