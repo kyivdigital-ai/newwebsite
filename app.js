@@ -349,7 +349,7 @@ function home() {
             '<h2 class="contact-pill">Instagram</h2>',
             '<a class="contact-social" href="https://www.instagram.com/stanislav.ryabchik/" target="_blank" rel="noopener noreferrer" aria-label="Open @stanislav.ryabchik on Instagram in a new tab" title="Open Instagram">@stanislav.ryabchik <svg class="external-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a>',
           '</div>',
-          '<div class="contact-group">',
+          '<div class="contact-channel">',
             '<h2 class="contact-pill">LinkedIn</h2>',
             '<a class="contact-social" href="https://www.linkedin.com/in/stanislavryabchik" target="_blank" rel="noopener noreferrer" aria-label="Open Stanislav Ryabchik on LinkedIn in a new tab">Stanislav Ryabchik <svg class="external-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a>',
           '</div>',
