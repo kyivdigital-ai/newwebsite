@@ -324,8 +324,6 @@ function home() {
       '<div class="contact-board-grid">',
         '<a class="contact-poster" href="mailto:hi.stanislavryabchik@gmail.com" aria-label="Email Stanislav about a project or collaboration">',
           '<span class="contact-poster-text">Got an idea?<br>Let’s make something happen.</span>',
-          '<span class="contact-poster-mark" aria-hidden="true">SR</span>',
-          '<span class="contact-poster-action">Email me</span>',
         '</a>',
         '<div class="contact-column">',
           '<h2 class="contact-pill">Selected clients</h2>',
