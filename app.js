@@ -317,7 +317,6 @@ function home() {
               : '<img src="'+src+'" loading="lazy" decoding="async" alt="">';
             return '<a class="archive-reel-item archive-orbit-card" href="#/archive" aria-label="Open archive, preview '+(i+1)+'" tabindex="-1">'+media+'</a>';
           }).join(''),
-          '<button class="archive-orbit-toggle" type="button" aria-label="Pause archive animation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>',
         '</div>',
       '</article>',
     '</section>',
@@ -415,7 +414,6 @@ function initArchiveTeaser() {
   const stage = root.querySelector('.archive-orbit');
   if (!stage) return;
   const cards = Array.from(stage.querySelectorAll('.archive-orbit-card'));
-  const toggle = stage.querySelector('.archive-orbit-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const videos = cards.map(card => card.querySelector('video'));
@@ -460,20 +458,15 @@ function initArchiveTeaser() {
     if(visible && !paused && !pointer && document.visibilityState === 'visible') frame=requestAnimationFrame(tick);
     else videos.forEach(video=>{if(video)video.pause();});
   };
-  const updateToggle=()=>{
-    toggle.setAttribute('aria-label',paused?'Play archive animation':'Pause archive animation');
-    toggle.title=paused?'Play':'Pause';
-    toggle.querySelector('path').setAttribute('d',paused?'M9 5l11 7-11 7z':'M9 5v14M15 5v14');
-  };
-  toggle.addEventListener('click',()=>{paused=!paused;updateToggle();sync();});
   stage.addEventListener('keydown',event=>{
+    if(event.key===' ' && event.target===stage){event.preventDefault();paused=!paused;sync();return;}
     if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
     event.preventDefault();
     phase += (event.key==='ArrowRight'?-1:1)*tau/cards.length;
     draw();
   });
   stage.addEventListener('pointerdown',event=>{
-    if(event.button!==0 || event.target.closest('.archive-orbit-toggle,.archive-orbit-enter'))return;
+    if(event.button!==0 || event.target.closest('.archive-orbit-enter'))return;
     pointer={id:event.pointerId,x:event.clientX,y:event.clientY,phase,dragging:false};
     suppressClick=false;
     sync();
@@ -501,7 +494,7 @@ function initArchiveTeaser() {
   stage.addEventListener('pointerleave',event=>{if(pointer&&!pointer.dragging)endPointer(event);});
   stage.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false;}},true);
   stage.addEventListener('dragstart',event=>event.preventDefault());
-  const changeMotion=()=>{if(motion.matches)paused=true;updateToggle();sync();};
+  const changeMotion=()=>{paused=motion.matches || saveData;sync();};
   motion.addEventListener('change',changeMotion);
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window){
@@ -519,7 +512,7 @@ function initArchiveTeaser() {
     motion.removeEventListener('change',changeMotion);
     videos.forEach(video=>{if(video)video.pause();});
   };
-  measure();updateToggle();sync();
+  measure();sync();
 }
 function gallery(p) {
   return p.media.map((file,i) => {
