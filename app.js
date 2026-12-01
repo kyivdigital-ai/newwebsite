@@ -127,7 +127,6 @@ const ARCHIVE_REEL_MEDIA = [
   "video4.mp4",
   "arhice1.9.jpg",
   "arhice1.10.jpg",
-  "arhice1.11.jpg",
   "arhice1.13.jpg"
 ];
 
@@ -142,7 +141,6 @@ const ARCHIVE_MEDIA = [
   "arhice1.8.jpg",
   "arhice1.9.jpg",
   "arhice1.10.jpg",
-  "arhice1.11.jpg",
   "arhice1.13.jpg",
   "another project11.jpg",
   "another project 27.jpg",
@@ -153,7 +151,6 @@ const ARCHIVE_MEDIA = [
   "video6.mp4",
   "another project 23.jpg",
   "another project 33.jpg",
-  "another project 24.jpg",
   "video2.mp4",
   "another project8.jpg",
   "another project25.jpg",
@@ -171,7 +168,6 @@ const ARCHIVE_MEDIA = [
   "another project10.jpg",
   "another project16.jpg",
   "another project19.jpg",
-  "another project1.jpg",
   "another project28.jpg",
   "another project31.jpg",
   "another project23.jpg"
