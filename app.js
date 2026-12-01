@@ -174,6 +174,7 @@ const ARCHIVE_MEDIA = [
 ];
 let archiveObserver = null;
 let stopArchiveTeaser = null;
+let stopArchivePhotos = null;
 
 const root = document.getElementById('main-content');
 document.getElementById('year').textContent = String(new Date().getFullYear());
@@ -695,7 +696,7 @@ function archive() {
         if (/\.mp4$/i.test(file)) return [
           '<figure class="archive-item">',
             '<div class="archive-player">',
-              '<video class="archive-video" src="',source,'" autoplay muted loop playsinline preload="none" aria-label="Archive film ',n,'"></video>',
+              '<video class="archive-video" src="',source,'" muted loop playsinline preload="metadata" aria-label="Archive film ',n,'"></video>',
               '<div class="archive-controls">',
                 '<button type="button" class="archive-play" aria-label="Play archive film ',n,'">Play</button>',
                 '<button type="button" class="archive-sound" aria-label="Unmute archive film ',n,'">Unmute</button>',
@@ -710,6 +711,43 @@ function archive() {
   ].join('');
   navigation('archive');
   initArchiveVideos();
+  initArchivePhotos();
+}
+function initArchivePhotos() {
+  const grid = root.querySelector('.archive-grid');
+  if (!grid) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'archive-lightbox';
+  dialog.innerHTML = '<button type="button" class="archive-lightbox-close" aria-label="Close image">×</button><img alt="">';
+  root.appendChild(dialog);
+  const expanded = dialog.querySelector('img');
+  const close = dialog.querySelector('button');
+  grid.querySelectorAll('.archive-item > img').forEach(img => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'archive-photo-button';
+    button.setAttribute('aria-label','View '+img.alt+' full size');
+    img.replaceWith(button);
+    button.appendChild(img);
+    button.addEventListener('click',() => {
+      expanded.src = img.currentSrc || img.src;
+      expanded.alt = img.alt;
+      dialog.showModal();
+    });
+  });
+  close.addEventListener('click',() => dialog.close());
+  dialog.addEventListener('click',event => { if (event.target === dialog) dialog.close(); });
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.animate([{opacity:.55,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+        reveal.unobserve(entry.target);
+      });
+    },{threshold:.08});
+    grid.querySelectorAll('.archive-item').forEach(item => reveal.observe(item));
+    stopArchivePhotos = () => { reveal.disconnect(); if(dialog.open) dialog.close(); };
+  } else stopArchivePhotos = () => { if(dialog.open) dialog.close(); };
 }
 function initArchiveVideos() {
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -809,6 +847,7 @@ function initMediaFeedback() {
 }
 
 function render() {
+  if (stopArchivePhotos) { stopArchivePhotos(); stopArchivePhotos = null; }
   if (stopArchiveTeaser) { stopArchiveTeaser(); stopArchiveTeaser = null; }
   if (stopMedvoiceMatrix) { stopMedvoiceMatrix(); stopMedvoiceMatrix = null; }
   if (berlinClockInterval) { clearInterval(berlinClockInterval); berlinClockInterval = null; }
