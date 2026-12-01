@@ -370,7 +370,7 @@ function home() {
       '<div class="contact-story">',
         '<p>Hi, I’m Stanislav, a graphic designer and art director from Ukraine, living in Berlin. I make identities, publications, websites and digital experiences.</p>',
         '<p>I spent three years writing The Little Book That Will Never See the World, my diary book, then designed, published and produced the whole thing myself, from the editorial design to the website.</p>',
-        '<p>I also run Sad Gay, a small cultural platform about emotions and queer experience, and art-direct PDF Magazine.</p>',
+        '<p>I also run Sad Gay, a small cultural platform about emotions and queer experience.</p>',
       '</div>',
     '</section>'
   ].join('');
