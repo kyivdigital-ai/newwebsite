@@ -1775,3 +1775,52 @@ html[data-theme="dark"] .archive-orbit .archive-orbit-enter:hover {background:rg
 /* Text-only contact poster after removing the monogram and action label. */
 .contact-poster {min-height:clamp(150px,15vw,230px);justify-content:flex-start;align-self:start;}
 @media (max-width:650px) {.contact-poster {min-height:0;padding:25px;}}
+
+
+/* Availability — quiet, editorial status above the selected work. */
+.availability-bar {
+  padding: clamp(14px,2vw,27px) var(--gutter) 0;
+  display:flex;
+  align-items:center;
+  min-width:0;
+}
+.availability-link {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  max-width:100%;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:clamp(12px,1.05vw,15px);
+  line-height:1.4;
+  font-weight:400;
+}
+.availability-dot {
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#24a663;
+  position:relative;
+}
+.availability-dot::after {
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border:1px solid #24a663;
+  border-radius:50%;
+  opacity:0;
+  animation:availability-pulse 2.8s ease-out infinite;
+}
+@keyframes availability-pulse {
+  0%,15% {transform:scale(.65);opacity:.55;}
+  75%,100% {transform:scale(1.7);opacity:0;}
+}
+.availability-arrow {flex:0 0 12px;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--soft);}
+.availability-link:hover > span:nth-child(2) {text-decoration:underline;text-underline-offset:3px;}
+.availability-link:focus-visible {outline:1px solid var(--ink);outline-offset:4px;}
+@media(max-width:620px) {
+  .availability-bar {padding-top:12px;}
+  .availability-link {font-size:12px;gap:7px;}
+}
+@media(prefers-reduced-motion:reduce) {.availability-dot::after {animation:none;}}
