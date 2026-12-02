@@ -189,6 +189,11 @@ document.getElementById('year').textContent = String(new Date().getFullYear());
 const e = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const route = id => '#/project/' + id;
 const mediaFile = f => encodeURI(f);
+const optimizedMedia = window.PORTFOLIO_MEDIA || {};
+const previewMedia = f => mediaFile(optimizedMedia[f]?.preview || f);
+const orbitMedia = f => mediaFile(optimizedMedia[f]?.orbit || f);
+const posterAttr = f => optimizedMedia[f]?.poster ? ' poster="'+e(mediaFile(optimizedMedia[f].poster))+'"' : '';
+const videoPreload = f => optimizedMedia[f]?.poster ? 'none' : 'metadata';
 function navigation(active) {
   document.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === active) link.setAttribute('aria-current','page');
@@ -310,7 +315,7 @@ function home() {
         
         p.id === '07'
           ? '<iframe class="hover-preview medvoice-index-motion" src="medvoice-typography-motion.html" title="Medvoice animated typography" tabindex="-1" aria-hidden="true" loading="lazy" sandbox="allow-scripts"></iframe>'
-          : '<img class="hover-preview" src="'+mediaFile(p.cover)+'" alt="" loading="'+(i<2?'eager':'lazy')+'">',
+          : '<img class="hover-preview" src="'+previewMedia(p.cover)+'" alt="" decoding="async" loading="'+(i<2?'eager':'lazy')+'">',
         '</a></article>'
       ].join('')).join(''),
       '<article class="work-row archive-index-row archive-orbit-row">',
@@ -319,8 +324,8 @@ function home() {
           ARCHIVE_REEL_MEDIA.map((file,i) => {
             const src = mediaFile(file);
             const media = /\.mp4$/i.test(file)
-              ? '<video class="archive-index-video" src="'+src+'" muted loop playsinline preload="metadata" aria-hidden="true"></video>'
-              : '<img src="'+src+'" loading="lazy" decoding="async" alt="">';
+              ? '<video class="archive-index-video" src="'+orbitMedia(file)+'"'+posterAttr(file)+' muted loop playsinline preload="'+videoPreload(file)+'" aria-hidden="true"></video>'
+              : '<img src="'+previewMedia(file)+'" loading="lazy" decoding="async" alt="">';
             return '<a class="archive-reel-item archive-orbit-card" href="#/archive" aria-label="Open archive, preview '+(i+1)+'" tabindex="-1">'+media+'</a>';
           }).join(''),
         '</div>',
@@ -383,6 +388,20 @@ function home() {
   initArchiveTeaser();
 }
 let viewportVideoObserver = null;
+const resumeVisibleVideos = new Set();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') {
+    root.querySelectorAll('.case-video, .archive-video').forEach(video => {
+      if (!video.paused) { resumeVisibleVideos.add(video); video.pause(); }
+    });
+  } else {
+    resumeVisibleVideos.forEach(video => {
+      const r = video.getBoundingClientRect();
+      if (video.isConnected && r.bottom > 0 && r.top < innerHeight && video.dataset.userPaused !== '1') video.play().catch(()=>{});
+    });
+    resumeVisibleVideos.clear();
+  }
+});
 
 // Muted videos play when visible and pause when scrolled away.
 // Native player controls stay available on project case studies.
@@ -524,7 +543,7 @@ function gallery(p) {
     let media;
     if (/\.(mp4|mov)$/i.test(file)) {
       const mediaType = /\.mov$/i.test(file) ? 'video/quicktime' : 'video/mp4';
-      media = '<video class="case-video" controls autoplay muted loop playsinline preload="metadata" aria-label="Video '+number+' from '+e(p.title)+'"><source src="'+mediaFile(file)+'" type="'+mediaType+'">Video playback is not supported.</video>';
+      media = '<video class="case-video" controls muted loop playsinline'+posterAttr(file)+' preload="'+videoPreload(file)+'" aria-label="Video '+number+' from '+e(p.title)+'"><source src="'+mediaFile(file)+'" type="'+mediaType+'">Video playback is not supported.</video>';
     } else {
       media = '<img src="'+mediaFile(file)+'" alt="'+e(p.title)+', archive image '+number+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">';
     }
@@ -581,7 +600,7 @@ function haticeMobileGallery(p) {
   return '<section class="hatice-mobile-row" aria-label="Hatice Schmidt mobile website">'+files.map((file,i)=>{
     const label='Hatice Schmidt — mobile website '+(i+1);
     const media=i===2
-      ? '<video class="case-video" src="'+mediaFile(file)+'" controls autoplay muted loop playsinline preload="metadata" aria-label="'+e(label)+'">Video playback is not supported.</video>'
+      ? '<video class="case-video" src="'+mediaFile(file)+'" controls muted loop playsinline'+posterAttr(file)+' preload="'+videoPreload(file)+'" aria-label="'+e(label)+'">Video playback is not supported.</video>'
       : '<img src="'+mediaFile(file)+'" alt="'+e(label)+'" loading="lazy" decoding="async">';
     return '<figure class="gallery-item'+(i===2?' gallery-item--video':'')+'">'+media+'</figure>';
   }).join('')+'</section>';
@@ -705,7 +724,7 @@ function archive() {
         if (/\.mp4$/i.test(file)) return [
           '<figure class="archive-item">',
             '<div class="archive-player">',
-              '<video class="archive-video" src="',source,'" muted loop playsinline preload="metadata" aria-label="Archive film ',n,'"></video>',
+              '<video class="archive-video" src="',source,'"',posterAttr(file),' muted loop playsinline preload="',videoPreload(file),'" aria-label="Archive film ',n,'"></video>',
               '<div class="archive-controls">',
                 '<button type="button" class="archive-play" aria-label="Play archive film ',n,'">Play</button>',
                 '<button type="button" class="archive-sound" aria-label="Unmute archive film ',n,'">Unmute</button>',
@@ -805,7 +824,7 @@ function initArchiveVideos() {
     archiveObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         const video = entry.target;
-        if (entry.isIntersecting && autoplayAllowed && video.dataset.userPaused !== '1') {
+        if (entry.isIntersecting && autoplayAllowed && document.visibilityState === 'visible' && video.dataset.userPaused !== '1') {
           video.play().catch(() => {});
         } else if (!entry.isIntersecting) {
           video.pause();
@@ -856,6 +875,7 @@ function initMediaFeedback() {
 }
 
 function render() {
+  resumeVisibleVideos.clear();
   if (stopArchivePhotos) { stopArchivePhotos(); stopArchivePhotos = null; }
   if (stopArchiveTeaser) { stopArchiveTeaser(); stopArchiveTeaser = null; }
   if (stopMedvoiceMatrix) { stopMedvoiceMatrix(); stopMedvoiceMatrix = null; }

@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-media-build",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/optimize-media.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.34.5",
+    "@ffmpeg-installer/ffmpeg": "1.1.0"
+  }
+}
