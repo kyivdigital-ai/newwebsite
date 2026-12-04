@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oleks AI — start screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#260355;--violet2:#5B3FD6;--lav:#B2A6E6;--lav-soft:#F3F0FE;--ink:#14112A;--muted:#5A5766;--muted2:#8A8796;--line:#ECEAF3;--bg:#F6F7FB;--btn-off:#CFC6F3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.app{display:flex;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.side{width:280px;flex:0 0 280px;background:#fff;border-right:1px solid var(--line);padding:22px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding-bottom:14px}
+.brand b{font-size:17px}
+.beta{font-size:11px;font-weight:800;color:var(--violet2);background:#EEEAFB;padding:3px 8px;border-radius:999px;letter-spacing:.04em}
+.side-close{display:none;margin-left:auto;width:36px;height:36px;border-radius:10px;align-items:center;justify-content:center}
+.nav{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;font-size:14px;font-weight:500;color:#3F3C4A;width:100%}
+.nav:hover{background:#F8F7FC}
+.nav.new{color:var(--violet2);font-weight:600}
+.nav.active{background:var(--lav-soft);color:var(--violet);font-weight:700}
+.search{margin-top:6px;display:flex;align-items:center;gap:8px;background:#F3F2F7;border-radius:10px;padding:0 12px;color:var(--muted2)}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:13px;padding:10px 0;outline:none;color:var(--ink)}
+.list{flex:1;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:2px;min-height:0}
+.group{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted2);padding:8px 12px 4px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding:10px 12px;border-radius:10px;width:100%}
+.item:hover{background:#F8F7FC}
+.item .t{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .d{font-size:11.5px;color:var(--muted2);margin-top:2px}
+.item .star{color:var(--violet2)}
+.empty{margin-top:10px;border:1.5px dashed #DCD6F7;border-radius:14px;padding:18px 14px;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
+.empty b{display:block;color:#0F0E11}
+.limit{margin-top:auto;background:var(--bg);border-radius:14px;padding:14px}
+.limit .lt{font-size:13px;font-weight:700}
+.limit .row{margin-top:10px;display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:6px;border-radius:3px;background:#E3E1EC;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7B5CFF,#B2A6E6);transition:width .3s}
+.limit .n{font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* ---------- Main ---------- */
+.appbar{display:none}
+main{flex:1;min-width:0;padding:48px 72px 56px;display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:880px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{margin:24px 0 0;font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-.025em}
+h1 span{color:var(--violet2)}
+.sub{margin:12px 0 0;font-size:17px;line-height:1.5;color:var(--muted)}
+.og{position:relative;display:inline-block;border-radius:50%;isolation:isolate;line-height:0}
+.og::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,#B2A6E6,#7B5CFF,#F0B8FF,#5B3FD6,#9FE3FF,#B2A6E6);animation:sp 3.6s linear infinite;z-index:-1}
+.og::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(150,110,255,.5) 0%,rgba(150,110,255,0) 70%);animation:pl 2.4s ease-in-out infinite;z-index:-2}
+.og svg{position:relative;display:block;border-radius:50%}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes pl{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.45;transform:scale(.9)}}
+
+.inp{margin-top:32px;border-radius:22px;padding:20px 20px 16px;box-shadow:0 14px 40px rgba(91,63,214,.12);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#B2A6E6,#7B5CFF,#F0B8FF,#9FE3FF) border-box;border:1.5px solid transparent}
+.inp textarea{width:100%;min-height:64px;max-height:240px;resize:none;border:0;outline:none;font:inherit;font-size:17px;line-height:1.5;color:var(--ink);background:none}
+.inp textarea::placeholder{color:var(--muted2)}
+.controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+.seg{display:flex;background:#F3F2F7;border-radius:12px;padding:3px}
+.seg button{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:10px}
+.seg button.on{background:#fff;color:var(--violet);font-weight:700;box-shadow:0 1px 3px rgba(20,17,42,.1)}
+.send{margin-left:auto;height:44px;padding:0 18px 0 22px;border-radius:999px;background:var(--btn-off);color:#fff;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;transition:background .2s;cursor:default}
+.send.ready{background:var(--violet);cursor:pointer}
+.send.ready:hover{background:#3A0B7A}
+.note{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted2);text-align:center}
+.note b{color:var(--muted)}
+
+h2{margin:44px 0 0;font-size:20px;font-weight:800}
+.examples{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:14px;font-weight:600;line-height:1.4;box-shadow:0 1px 2px rgba(20,17,42,.04);transition:border-color .15s,box-shadow .15s}
+.ex:hover{border-color:#CFC6F3;box-shadow:0 4px 14px rgba(91,63,214,.1)}
+
+.faq{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 24px}
+.faq-item+.faq-item{border-top:1px solid var(--line)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:15px;font-weight:700}
+.faq-q svg{transition:transform .2s}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{display:none;margin:-6px 0 16px;font-size:14px;line-height:1.6;color:var(--muted);max-width:780px}
+.faq-a b{color:var(--ink)}
+.faq-item.open .faq-a{display:block}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--violet);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.scrim{display:none}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .app{display:block}
+  .appbar{display:flex;position:sticky;top:0;z-index:20;height:56px;padding:0 12px;align-items:center;gap:10px;background:#fff;border-bottom:1px solid var(--line)}
+  .appbar .ib{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .appbar .ib.plus{margin-left:auto;background:var(--lav-soft)}
+  .side{position:fixed;left:0;top:0;bottom:0;z-index:40;width:304px;height:auto;transform:translateX(-100%);transition:transform .25s;box-shadow:8px 0 32px rgba(20,17,42,.18);padding:14px 16px 18px}
+  .side-close{display:flex}
+  body.menu .side{transform:none}
+  body.menu .scrim{display:block;position:fixed;inset:0;background:rgba(20,17,42,.45);z-index:30}
+  main{padding:28px 16px 40px}
+  h1{font-size:26px;margin-top:20px}
+  .sub{font-size:15px}
+  .inp{margin-top:24px;border-radius:20px;padding:16px 14px 12px}
+  .inp textarea{font-size:15.5px;min-height:72px}
+  .seg button{font-size:12.5px;padding:7px 10px}
+  .send{height:40px;padding:0 14px 0 16px;font-size:14px}
+  .note{font-size:12px;align-items:flex-start}
+  h2{font-size:18px;margin-top:32px}
+  .examples{grid-template-columns:1fr;gap:8px;margin-top:12px}
+  .faq{padding:2px 16px;border-radius:18px}
+  .faq-q{font-size:14.5px;padding:14px 0}
+  .faq-a{font-size:13.5px}
+}
+</style>
+<style>.oleks-unified{--oleks-size:56px;display:inline-grid;place-items:center;position:relative;vertical-align:middle;flex:none;width:var(--oleks-size);height:var(--oleks-size);border-radius:50%;isolation:isolate;line-height:0;box-sizing:border-box}.oleks-unified .oleks-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#B2A6E6,#7B5CFF,#F0B8FF,#5B3FD6,#9FE3FF,#B2A6E6);animation:oleks-unified-spin 3.6s linear infinite}.oleks-unified .oleks-core{position:absolute;inset:3%;border-radius:50%;background:#141414;display:grid;place-items:center}.oleks-unified .oleks-core img{display:block;width:61%;height:61%;object-fit:contain;image-rendering:pixelated;pointer-events:none;user-select:none}@keyframes oleks-unified-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.oleks-unified .oleks-ring{animation:none!important}}.og::before,.og::after{display:none!important}.og{display:inline-flex}.brand .oleks-unified{flex:none}</style></head>
+<body>
+<div class="app">
+
+<!-- ===== Бокове меню (на мобільному — висувне) ===== -->
+<aside class="side" id="side">
+  <div class="brand"><span style="line-height:0"><span class="oleks-unified " style="--oleks-size:32px" role="img" aria-label="Oleks"><span class="oleks-ring"></span><span class="oleks-core"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKEAAAChCAYAAACvUd+2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAj1JREFUeAHt3EFNQ0EYRtEZgoqKwAMCaMIOWCIAMQhgiQAUoAERXeOgpApYTJPbl57j4CU3/+Lly8wR+/o8HAeZ/ctujtjNgJgIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQ3PKWzB7wup1jj+gSkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSm/aAlE57RJeQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZDc7Yi9vt2N0sf7zyhd+/efuITkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhOTyPWHtvz3f6t6u3gtugUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREgu3xPa6625hPcFV7mE5ERIToTkREhOhORESE6E5ObX5+E4ILJ/2U2XkJwIyYmQnAjJiZCcCMmJkNwci/xnvG6n/3xjkUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhueQu2yh6xdY494CqXkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQXL4lW3X1e8Q5vvfPu/uxYS7hxs05fsfGiXDjHp52j2PjREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhu83vCVfUe8RLeB6y5hORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6EAH+5VDNBEGmkigAAAABJRU5ErkJggg==" alt="" draggable="false"></span></span></span><b>Oleks 1.0</b><span class="beta">BETA</span>
+    <button class="side-close" id="closeMenu" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5766" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button class="nav new" id="newChat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 5v14M5 12h14"/></svg>Create new chat</button>
+  <button class="nav active" data-tab="history"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Question history</button>
+  <button class="nav" data-tab="saved"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Saved answers</button>
+  <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search questions"></label>
+  <div class="list" id="list"></div>
+  <div class="limit">
+    <div class="lt">Questions available this month</div>
+    <div class="row"><div class="bar"><i id="limitBar"></i></div><span class="n" id="limitText"></span></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div style="flex:1;min-width:0">
+  <!-- Top bar (лише мобільна) -->
+  <div class="appbar">
+    <button class="ib" id="openMenu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#260355" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <span style="line-height:0"><span class="oleks-unified " style="--oleks-size:28px" role="img" aria-label="Oleks"><span class="oleks-ring"></span><span class="oleks-core"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKEAAAChCAYAAACvUd+2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAj1JREFUeAHt3EFNQ0EYRtEZgoqKwAMCaMIOWCIAMQhgiQAUoAERXeOgpApYTJPbl57j4CU3/+Lly8wR+/o8HAeZ/ctujtjNgJgIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQ3PKWzB7wup1jj+gSkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSm/aAlE57RJeQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZDc7Yi9vt2N0sf7zyhd+/efuITkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhOTyPWHtvz3f6t6u3gtugUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREgu3xPa6625hPcFV7mE5ERIToTkREhOhORESE6E5ObX5+E4ILJ/2U2XkJwIyYmQnAjJiZCcCMmJkNwci/xnvG6n/3xjkUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhueQu2yh6xdY494CqXkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQXL4lW3X1e8Q5vvfPu/uxYS7hxs05fsfGiXDjHp52j2PjREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhu83vCVfUe8RLeB6y5hORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6EAH+5VDNBEGmkigAAAABJRU5ErkJggg==" alt="" draggable="false"></span></span></span><b style="font-size:16px">Oleks 1.0</b><span class="beta">BETA</span>
+    <button class="ib plus" id="newChat2" aria-label="Create new chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+
+  <main><div class="wrap">
+    <div class="hero">
+      <span class="og"><span class="oleks-unified " style="--oleks-size:72px" role="img" aria-label="Oleks"><span class="oleks-ring"></span><span class="oleks-core"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKEAAAChCAYAAACvUd+2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAj1JREFUeAHt3EFNQ0EYRtEZgoqKwAMCaMIOWCIAMQhgiQAUoAERXeOgpApYTJPbl57j4CU3/+Lly8wR+/o8HAeZ/ctujtjNgJgIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQ3PKWzB7wup1jj+gSkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSm/aAlE57RJeQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZDc7Yi9vt2N0sf7zyhd+/efuITkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhOTyPWHtvz3f6t6u3gtugUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREgu3xPa6625hPcFV7mE5ERIToTkREhOhORESE6E5ObX5+E4ILJ/2U2XkJwIyYmQnAjJiZCcCMmJkNwci/xnvG6n/3xjkUtIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhueQu2yh6xdY494CqXkJwIyYmQnAjJiZCcCMmJkJwIyYmQnAjJiZCcCMmJkJwIyYmQXL4lW3X1e8Q5vvfPu/uxYS7hxs05fsfGiXDjHp52j2PjREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhu83vCVfUe8RLeB6y5hORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6EAH+5VDNBEGmkigAAAABJRU5ErkJggg==" alt="" draggable="false"></span></span></span>
+      <h1>Oleks — your assistant<br><span>in clinical thinking</span></h1>
+      <p class="sub">Medvoice experts’ knowledge — in response to your question</p>
+    </div>
+
+    <form class="inp" id="form">
+      <textarea id="q" rows="2" placeholder="Describe a clinical situation or ask a question…"></textarea>
+      <div class="controls">
+        <div class="seg" role="tablist">
+          <button type="button" class="on" data-mode="answer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>Answer</button>
+          <button type="button" data-mode="sources"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>Sources</button>
+        </div>
+        <button type="submit" class="send" id="send" disabled>Send<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </form>
+    <div class="note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A8796" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Important:</b> Oleks helps you think — not instead of you, but alongside you.</span></div>
+
+    <h2>Try asking</h2>
+    <div class="examples"><button class="ex" type="button">Severe preeclampsia — when to deliver and when to prolong pregnancy?</button><button class="ex" type="button">28 weeks pregnant with suspected PE — is CT angiography appropriate?</button><button class="ex" type="button">Postpartum hemorrhage — what steps to take and what to prepare?</button><button class="ex" type="button">Pain relief during vaginal birth — what to choose and when?</button></div>
+
+    <h2>What to know about Oleks</h2>
+    <div class="faq"><div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true"><span>What is Oleks AI?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">An AI assistant that helps you quickly find answers to clinical questions. It searches Medvoice lectures rather than the internet.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>How does it work?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Ask a clinical question and Oleks finds an answer in Medvoice lectures, showing the expert, lecture and timestamp. Read the answer or jump directly to the relevant moment.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Where does Oleks AI get its information?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Only from expert lectures on Medvoice. Oleks does not search the internet; each answer includes a source you can check.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Can I trust Oleks AI?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Each answer reflects an expert’s perspective shared on Medvoice and includes a source for verification. Oleks supports your clinical reasoning rather than making decisions for you.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Can Oleks AI answer every question?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">No, only questions covered by Medvoice experts. The knowledge base is continually expanding. If a topic is not covered yet, Oleks will tell you.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>What patient information can I describe?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Clinical details such as age, symptoms, measurements and previous interventions are sufficient. Do not include names, dates of birth, addresses, record numbers or contact details.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>How can I get the best answer?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><b style="color:#14112A;font-weight:700">Describe the situation, not just the topic.</b> “65-year-old patient, day 12 of mechanical ventilation, FiO2 0.4, PEEP 8 — ready for weaning?” is more specific than “Tell me about ventilation.”<br><b style="color:#14112A;font-weight:700">Ask follow-up questions.</b> Oleks remembers the chat context. After an answer about sedation, you can ask “What if the patient has renal failure?” without repeating everything.<br><b style="color:#14112A;font-weight:700">Open the source.</b> See how the expert explains the topic. The timestamp takes you to the relevant moment in the lecture.<br><b style="color:#14112A;font-weight:700">Rate answers and help improve Oleks.</b> You can rate each answer.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>What does Oleks AI not do?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">It does not diagnose, prescribe treatment or calculate doses. Oleks is an educational tool that presents expert reasoning; clinical decisions remain your responsibility.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>How many questions can I ask?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Your allowance depends on your plan: Standard includes 30 questions per month, Premium includes 100. Every submitted question counts, including follow-ups. Your remaining allowance appears below the question history.</div></div></div>
+  </div></main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Дані (замінити на API) ===== */
+const LIMIT_TOTAL = 30;          // ліміт тарифу
+let   limitLeft   = 18;          // скільки запитів залишилось
+const history = [                // історія запитів; порожній масив = стан «Nothing here yet»
+  // { title:'Тиск 65/40 через 2 хвилини після індукції — що робити?', date:'30 черв' },
+];
+const saved = [                  // збережені відповіді
+  // { title:'Яке лікування гострої гіперкаліємії?', date:'23 черв' },
+];
+
+/* ===== Стан ===== */
+let tab  = 'history';
+let mode = 'answer';
+const $ = s => document.querySelector(s);
+const q = $('#q'), send = $('#send'), list = $('#list'), search = $('#search');
+
+const EMPTY = {
+  history: ['Nothing here yet', 'Ask your first question'],
+  saved:   ['No saved answers yet', 'Tap ☆ to save an answer']
+};
+const PLACEHOLDER = { history:'Search questions', saved:'Search saved answers' };
+
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]); }
+
+function renderList(){
+  const src = tab === 'history' ? history : saved;
+  const f = search.value.trim().toLowerCase();
+  const items = src.filter(i => i.title.toLowerCase().includes(f));
+  if (!src.length){
+    const [t, d] = EMPTY[tab];
+    list.innerHTML = `<div class="empty"><b>${t}</b>${d}</div>`;
+    return;
+  }
+  if (!items.length){
+    list.innerHTML = `<div class="empty"><b>No results</b>Try another search</div>`;
+    return;
+  }
+  list.innerHTML = (tab === 'saved' ? `<div class="group">SAVED · ${items.length}</div>` : '')
+    + items.map(i => `<button class="item" type="button"><div style="min-width:0"><div class="t">${esc(i.title)}</div><div class="d">${esc(i.date)}</div></div>${tab === 'saved' ? '<span class="star">★</span>' : ''}</button>`).join('');
+}
+
+function renderLimit(){
+  $('#limitText').textContent = `${limitLeft} of ${LIMIT_TOTAL}`;
+  $('#limitBar').style.width = (limitLeft / LIMIT_TOTAL * 100) + '%';
+}
+
+function updateSend(){
+  const ok = q.value.trim().length > 0 && limitLeft > 0;
+  send.disabled = !ok;
+  send.classList.toggle('ready', ok);
+}
+
+function autoGrow(){ q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 240) + 'px'; }
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function newChat(){
+  q.value = ''; autoGrow(); updateSend(); closeMenu();
+  window.scrollTo({ top:0, behavior:'smooth' }); q.focus();
+}
+
+/* ===== Events ===== */
+// Вкладки «Question history» / «Saved answers»
+document.querySelectorAll('.nav[data-tab]').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('.nav[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+  search.value = ''; search.placeholder = PLACEHOLDER[tab];
+  renderList();
+}));
+search.addEventListener('input', renderList);
+
+// Новий чат
+$('#newChat').addEventListener('click', newChat);
+$('#newChat2').addEventListener('click', newChat);
+
+// Поле вводу
+q.addEventListener('input', () => { autoGrow(); updateSend(); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('#form').requestSubmit(); }
+});
+
+// Режим «Answer / Sources»
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+}));
+
+// Example questions → підставляються в поле вводу
+document.querySelectorAll('.ex').forEach(b => b.addEventListener('click', () => {
+  q.value = b.textContent.trim(); autoGrow(); updateSend();
+  q.focus(); q.setSelectionRange(q.value.length, q.value.length);
+  q.closest('form').scrollIntoView({ behavior:'smooth', block:'center' });
+}));
+
+// Надсилання (тут — демо; підключити до бекенду Олекса)
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = q.value.trim();
+  if (!text || limitLeft <= 0) return;
+  limitLeft--; renderLimit();
+  history.unshift({ title:text, date:new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short' }) });
+  if (tab === 'history') renderList();
+  q.value = ''; autoGrow(); updateSend();
+  toast(mode === 'answer' ? 'Question submitted — Oleks is preparing an answer' : 'Question submitted — Oleks is searching sources');
+  // TODO: fetch('/api/oleks', { method:'POST', body: JSON.stringify({ text, mode }) })
+});
+
+// FAQ — акордеон
+document.querySelectorAll('.faq-item').forEach(it => it.querySelector('.faq-q').addEventListener('click', () => {
+  const open = it.classList.toggle('open');
+  it.querySelector('.faq-q').setAttribute('aria-expanded', open);
+}));
+
+// Мобільне меню
+function openMenu(){ document.body.classList.add('menu'); }
+function closeMenu(){ document.body.classList.remove('menu'); }
+$('#openMenu').addEventListener('click', openMenu);
+$('#closeMenu').addEventListener('click', closeMenu);
+$('#scrim').addEventListener('click', closeMenu);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ===== Ефект друку для placeholder (тільки одне речення) ===== */
+const promptText = 'Describe a clinical situation or ask a question…';
+const typingSpeed = 75;  // мс на літеру
+const typingPause = 2200; // пауза після повного речення
+let typingIndex = 0;
+let typingTimer;
+
+function animatePrompt() {
+  clearTimeout(typingTimer);
+  if (document.activeElement === q || q.value) return;
+
+  if (typingIndex <= promptText.length) {
+    q.placeholder = promptText.slice(0, typingIndex++);
+    typingTimer = setTimeout(animatePrompt, typingSpeed);
+  } else {
+    typingTimer = setTimeout(() => {
+      typingIndex = 0;
+      q.placeholder = '';
+      animatePrompt();
+    }, typingPause);
+  }
+}
+
+// Поки користувач вводить текст, анімація не заважає.
+q.addEventListener('focus', () => {
+  clearTimeout(typingTimer);
+  q.placeholder = promptText;
+});
+q.addEventListener('blur', () => {
+  if (!q.value) {
+    typingIndex = 0;
+    animatePrompt();
+  }
+});
+
+/* ===== Старт ===== */
+renderList(); renderLimit(); updateSend();
+q.placeholder = '';
+animatePrompt();
+</script>
+</body>
+</html>
